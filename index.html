@@ -183,7 +183,7 @@ summary::-webkit-details-marker{display:none}
   <section aria-labelledby="lot-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
     <div style="flex: 1 1 360px; display: flex; justify-content: center">
       <div style="position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; border-radius: 40px; background: {{c.tint}}; overflow: hidden">
-        <img src="{{c.img}}" alt="" style="position: absolute; inset: 8% 8% 0; width: 84%; height: 92%; object-fit: contain; object-position: 50% 100%">
+        <img src="{{c.wardrobe}}" alt="{{c.name}}: bere, atkı ve botla" style="position: absolute; inset: 8% 8% 0; width: 84%; height: 92%; object-fit: contain; object-position: 50% 100%">
         <span style="position: absolute; left: 18px; top: 18px; height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; color: #2B2430">Bere · 300 Lotus</span>
         <span style="position: absolute; right: 18px; top: 64px; height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; color: #2B2430">Atkı · 200 Lotus</span>
       </div>
@@ -344,10 +344,10 @@ class Component extends DCLogic {
   }
   renderVals() {
     const CH = {
-      pixi: { name: 'Pixi', trait: 'Enerjik ve neşeli', primary: '#B4532A', tint: '#FDE7DD', onTint: '#8A3A17', img: 'assets/img/pixi.webp', line: 'Sonbahar modundayız! Kısa bir yürüyüş bile harika gelir.' },
-      mia: { name: 'Mia', trait: 'Sıcak ve dost canlısı', primary: '#8A4B32', tint: '#F3E3DA', onTint: '#6B3823', img: 'assets/img/mia.webp', line: 'Önümüzdeki günlerde kendine biraz daha nazik ol.' },
-      nova: { name: 'Nova', trait: 'Veri ve strateji', primary: '#1F6E78', tint: '#DDF0F0', onTint: '#15535B', img: 'assets/img/nova.webp', line: 'Bu hafta suyu artırmak şişkinliğe iyi gelir.' },
-      flora: { name: 'Flora', trait: 'Zen ve dengeli', primary: '#5E4A8C', tint: '#E8E3F3', onTint: '#45356A', img: 'assets/img/flora.webp', line: 'Bedenin yavaşlamak istiyor. Kendine 5 dakika ver.' }
+      pixi: { name: 'Pixi', trait: 'Enerjik ve neşeli', primary: '#B4532A', tint: '#FDE7DD', onTint: '#8A3A17', img: 'assets/img/pixi.webp', wardrobe: 'assets/img/wardrobe-pixi.webp', line: 'Sonbahar modundayız! Kısa bir yürüyüş bile harika gelir.' },
+      mia: { name: 'Mia', trait: 'Sıcak ve dost canlısı', primary: '#8A4B32', tint: '#F3E3DA', onTint: '#6B3823', img: 'assets/img/mia.webp', wardrobe: 'assets/img/wardrobe-mia.webp', line: 'Önümüzdeki günlerde kendine biraz daha nazik ol.' },
+      nova: { name: 'Nova', trait: 'Veri ve strateji', primary: '#1F6E78', tint: '#DDF0F0', onTint: '#15535B', img: 'assets/img/nova.webp', wardrobe: 'assets/img/wardrobe-nova.webp', line: 'Bu hafta suyu artırmak şişkinliğe iyi gelir.' },
+      flora: { name: 'Flora', trait: 'Zen ve dengeli', primary: '#5E4A8C', tint: '#E8E3F3', onTint: '#45356A', img: 'assets/img/flora.webp', wardrobe: 'assets/img/wardrobe-flora.webp', line: 'Bedenin yavaşlamak istiyor. Kendine 5 dakika ver.' }
     };
     const id = this.state.ch || this.state.auto || this.props.character || 'nova';
     const c = Object.assign({ alt: CH[id].name + ', Lotus rehberi' }, CH[id]);
