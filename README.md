@@ -20,7 +20,7 @@ cd docs && python3 -m http.server 8080   # http://localhost:8080
 ```
 
 ## GitHub Pages
-Repo → Settings → Pages → Deploy from a branch → `main` / `/docs`.
+Repo → Settings → Pages → Deploy from a branch → `main` / kök klasör. Canlı adres: https://ebrartamer.github.io/lotus/
 
-## Yayından önce doldurulacaklar
-`[YILLIK FİYAT]`, `[AYLIK FİYAT]`, `[AYLIK KARŞILIĞI]`, `[ŞİRKET UNVANI]`, `[ADRES]`, `[MERSİS NO]`, `[E-POSTA]` / `[DESTEK E-POSTASI]`, `destek@[ALAN ADI]`, `[TARİH]`, `[SAĞLAYICI LİSTESİ]`, `[SÜRE]`, `[YANIT SÜRESİ]`, desteklenen iOS/Android sürümü, yaş sınırı. Metinleri bir hukukçuya kontrol ettir.
+## İletişim
+Destek, KVKK ve gizlilik başvuruları: lotusapp.tr@gmail.com (sitenin her yerinde aynı adres).

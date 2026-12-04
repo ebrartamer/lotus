@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid #4A5F9E;outline-offset:3px}
     <div style="display: flex; flex-direction: column; gap: 10px">
       <span style="font-size: 14px; font-weight: 900; letter-spacing: .8px; color: {{c.onTint}}">YASAL</span>
       <h1 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 900">{{doc.title}}</h1>
-      <span style="font-size: 14px; font-weight: 800; color: #6E6573">Son güncelleme: [TARİH]</span>
+      <span style="font-size: 14px; font-weight: 800; color: #6E6573">Son güncelleme: 5 Aralık 2026</span>
     </div>
     <div role="tablist" aria-label="Metin" style="align-self: flex-start; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F1ECEF">
       <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
@@ -51,7 +51,6 @@ button:focus-visible{outline:3px solid #4A5F9E;outline-offset:3px}
         </li>
       </sc-for>
     </ol>
-    <p style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #FBF0D2; color: #5A430A; font-size: 14px; line-height: 21px; font-weight: 800">Taslak metin: yayından önce bir hukukçuya kontrol ettirin. Köşeli parantezli alanlar doldurulacak.</p>
   </section>
 
   <dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
@@ -171,15 +170,15 @@ class Component extends DCLogic {
     const DOCS = {
       kvkk: {
         title: 'KVKK aydınlatma metni',
-        intro: '6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca, veri sorumlusu sıfatıyla [ŞİRKET UNVANI] olarak kişisel verilerini nasıl işlediğimizi açıklarız.',
+        intro: '6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca, veri sorumlusu sıfatıyla Lotus olarak kişisel verilerini nasıl işlediğimizi açıklarız.',
         items: [
-          ['Veri sorumlusu', 'Kişisel verilerin, Lotus uygulamasını geliştiren ve işleten bireysel geliştirici tarafından veri sorumlusu sıfatıyla işlenir. İletişim: lotuusapp.tr@gmail.com.'],
+          ['Veri sorumlusu', 'Kişisel verilerin, Lotus uygulamasını geliştiren ve işleten bireysel geliştirici tarafından veri sorumlusu sıfatıyla işlenir. İletişim: lotusapp.tr@gmail.com.'],
           ['İşlenen kişisel veriler', 'İşlem güvenliği: uygulama kimliği, IP adresi ve istek zamanı gibi teknik kayıtlar. Kimlik ve iletişim (yalnızca hesap açarsan): e-posta adresi ya da Apple / Google giriş kimliği. Müşteri işlem: Lotus bakiyesi ve hareketleri, seri, Lotus ile açılan içerikler, kart çekimleri, gardırop, uygulama ayarları ve abonelik durumu. Özel nitelikli veri (yalnızca açık rızanla): isteğe bağlı şifreli yedek. Regl, semptom ve ruh hâli kayıtların telefonunda kalır ve tarafımızca işlenmez.'],
           ['İşleme amaçları', 'Uygulamanın sunulması ve hesabın yönetilmesi; Lotus bakiyesinin, satın alımların ve aboneliğin cihazlar arasında korunması; aboneliğin doğrulanması; isteğe bağlı yedeğin saklanması; bilgi güvenliğinin sağlanması ve kötüye kullanımın önlenmesi; başvuru ve destek taleplerinin yanıtlanması; hukuki yükümlülüklerin yerine getirilmesi.'],
           ['Hukuki sebepler', 'KVKK m.5/2-(c) bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, m.5/2-(ç) hukuki yükümlülüğün yerine getirilmesi ve m.5/2-(f) ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat. Şifreli yedek için KVKK m.6 kapsamında açık rıza. Açık rızanı yedeği kapatarak ya da bize yazarak istediğin zaman geri alabilirsin.'],
           ['Aktarım', 'Kişisel verilerin, hizmetin yürütülmesi için gereken ölçüde altyapı hizmeti aldığımız sağlayıcılara aktarılır: Supabase (veritabanı, giriş ve sunucu fonksiyonları), RevenueCat (abonelik doğrulaması), Cloudflare (web sitesi ve medya dosyaları), Apple ve Google (ödeme ve isteğe bağlı giriş). Bu sağlayıcıların sunucuları yurt dışında bulunabilir; aktarım KVKK m.9’daki güvencelerle yapılır. Yasal zorunluluk hâlinde yetkili kamu kurumlarıyla paylaşılabilir. Verilerin satılmaz ve reklam amacıyla paylaşılmaz.'],
           ['Toplama yöntemi', 'Kişisel verilerin, uygulama ve web sitesi üzerinden, elektronik ortamda, kısmen otomatik yollarla toplanır.'],
-          ['Hakların', 'KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhine bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararının giderilmesini talep etme hakların vardır. Başvurunu lotuusapp.tr@gmail.com adresine iletebilirsin; en geç 30 gün içinde ücretsiz olarak yanıtlanır.']
+          ['Hakların', 'KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhine bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararının giderilmesini talep etme hakların vardır. Başvurunu lotusapp.tr@gmail.com adresine iletebilirsin; en geç 30 gün içinde ücretsiz olarak yanıtlanır.']
         ]
       },
       terms: {
@@ -189,10 +188,10 @@ class Component extends DCLogic {
           ['Hizmet', 'Lotus; regl ve döngü takibi ile yoga, nefes, okuma ve sesli içeriklerden oluşan öz-bakım içerikleri sunan bir mobil uygulamadır.'],
           ['Sağlık uyarısı', 'Lotus bir tıbbi cihaz ya da sağlık hizmeti değildir. Tahminler doğum kontrolü yerine geçmez; içerikler tıbbi tavsiye değildir. Sağlıkla ilgili kararlar için bir sağlık profesyoneline danış.'],
           ['Hesap', 'Hesap açmak isteğe bağlıdır. Hesabının güvenliğinden sen sorumlusun.'],
-          ['Lotus ve dijital ürünler', 'Lotus, uygulama içinde kazanılan ve yalnızca uygulama içinde kullanılabilen bir ödüldür; nakde çevrilemez. [Lotus’un satın alınıp alınamayacağı ve iade koşulları belirlenecek.]'],
+          ['Lotus ve dijital ürünler', 'Lotus, uygulama içinde kazanılan ve yalnızca uygulama içinde kullanılabilen bir ödüldür; nakde çevrilemez. Lotus parayla satın alınamaz, yalnızca uygulama içinde kazanılır. Lotus ile açtığın içerikler ve aldığın gardırop parçaları hesabında kalıcıdır; harcanan Lotus geri verilmez.'],
           ['Pro aboneliği', 'Abonelik App Store ya da Google Play üzerinden satın alınır, dönem sonunda otomatik yenilenir ve ilgili mağaza hesabından iptal edilebilir. İadeler mağazanın kurallarına tabidir.'],
           ['Fikrî haklar', 'Uygulamadaki karakterler, görseller, sesler ve metinler Lotus uygulamasına aittir; izinsiz çoğaltılamaz.'],
-          ['Değişiklikler ve uygulanacak hukuk', 'Koşulları güncelleyebiliriz; önemli değişiklikleri uygulama içinde bildiririz. Türkiye Cumhuriyeti hukuku uygulanır. [Yetkili mahkeme belirlenecek.]']
+          ['Değişiklikler ve uygulanacak hukuk', 'Koşulları güncelleyebiliriz; önemli değişiklikleri uygulama içinde bildiririz. Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda, parasal sınırlar içinde tüketici hakem heyetleri, bu sınırların üzerinde tüketici mahkemeleri yetkilidir.']
         ]
       }
     };
