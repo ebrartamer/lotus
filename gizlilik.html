@@ -74,7 +74,6 @@ a{color:#1F6E78}a:hover{color:#15535B}
           <p style="margin: 0; font-size: 16px; line-height: 26px; font-weight: 600; color: #4A4250">{{s.d}}</p>
         </section>
       </sc-for>
-      <p style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #FBF0D2; color: #5A430A; font-size: 14px; line-height: 21px; font-weight: 800">Taslak metin: yayından önce bir hukukçuya kontrol ettirin. Köşeli parantezli alanlar doldurulacak.</p>
     </article>
   </section>
 
@@ -189,25 +188,28 @@ class Component extends DCLogic {
     const STORE = 'M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2';
     const where = { phone: ['Telefonunda', '#E3F0E6', '#24683F', PHONE], cloud: ['Lotus sunucusu', '#E7ECF7', '#344A80', CLOUD], store: ['App Store / Google Play', '#F1ECEF', '#4A4250', STORE] };
     const D = [
-      ['Regl, semptom ve ruh hâli kayıtları', 'phone', 'Takvime girdiğin her şey telefonunda şifreli tutulur. Sunucuya gönderilmez.', 'Yalnızca sen'],
+      ['Regl, semptom ve ruh hâli kayıtları', 'phone', 'Takvime girdiğin her şey telefonunda şifreli tutulur. Sunucumuza gönderilmez, biz göremeyiz.', 'Yalnızca sen'],
       ['Hangi içeriği açtığın', 'phone', 'Hangi yoga seansını, kartı ya da bölümü gördüğün telefonunda tutulur; öneriler bu kayda göre yapılır.', 'Yalnızca sen'],
       ['Hatırlatmalar', 'phone', 'Bildirimler telefonunda planlanır. Kilit ekranında yalnızca “Lotus’tan bir hatırlatma var.” yazar.', 'Yalnızca sen'],
       ['Hesap bilgisi', 'cloud', 'Hesap açarsan e-posta adresin ya da Apple / Google girişin. Hesap açmak zorunlu değil.', 'Lotus ekibi, yalnızca hesabını yönetmek için'],
       ['Lotus bakiyesi ve gardırop', 'cloud', 'Kazandığın Lotus, aldığın parçalar ve abonelik durumun; telefon değiştirdiğinde kaybolmasın diye.', 'Lotus ekibi'],
-      ['Şifreli yedek (isteğe bağlı)', 'cloud', 'Yedeği açarsan kayıtların şifrelenmiş olarak saklanır. [Şifreleme anahtarının kimde olduğu netleştirilecek.]', '[Netleştirilecek]'],
+      ['Şifreli yedek (isteğe bağlı)', 'cloud', 'Yedeği açarsan kayıtların şifrelenmiş olarak saklanır; telefon değiştirdiğinde geri yükleyebilirsin. Yedeği istediğin zaman silebilirsin.', 'Lotus, yalnızca yedeği saklamak için.'],
       ['Ödeme', 'store', 'Pro aboneliği App Store ya da Google Play üzerinden alınır. Kart bilgilerin Lotus’a hiç gelmez.', 'Apple / Google']
     ];
     const data = D.map(([t, w, d, who]) => ({ t, d, who, where: where[w][0], bg: where[w][1], fg: where[w][2], icon: where[w][3] }));
     const S = [
-      ['kim', 'Biz kimiz', 'Lotus, [ŞİRKET UNVANI] ([ADRES]) tarafından sunulur. Bu politika uygulama ve bu web sitesi için geçerlidir.'],
-      ['toplanan', 'Hangi verileri işliyoruz', 'Yukarıdaki tabloda yer alan hesap, bakiye ve abonelik bilgileri ile isteğe bağlı şifreli yedek. Döngü kayıtların telefonunda kalır ve tarafımızca görülmez.'],
-      ['amac', 'Hangi amaçla', 'Hesabını oluşturmak ve korumak, Lotus bakiyeni ve satın aldıklarını cihazlar arasında taşımak, aboneliğini doğrulamak ve destek taleplerine yanıt vermek.'],
-      ['hukuki', 'Hukuki sebep', '[KVKK m.5 ve m.6 kapsamındaki hukuki sebepler; sağlık verisi niteliğindeki veriler için açık rıza durumu hukukçu tarafından belirlenecek.]'],
-      ['paylasim', 'Kimlerle paylaşıyoruz', 'Verilerini satmayız ve reklam amacıyla paylaşmayız. Altyapı hizmeti aldığımız sağlayıcılar: [SAĞLAYICI LİSTESİ, ör. barındırma ve depolama].'],
-      ['saklama', 'Ne kadar saklıyoruz', 'Hesabın açık olduğu sürece. Hesabını sildiğinde sunucudaki bilgilerin [SÜRE] içinde silinir.'],
-      ['haklar', 'Hakların', 'Verilerine erişme, düzeltilmesini ya da silinmesini isteme ve diğer KVKK m.11 haklarını kullanmak için [DESTEK E-POSTASI] adresine yazabilirsin.'],
-      ['cocuk', 'Yaş sınırı', '[Uygulamanın yaş sınırı ve ebeveyn onayı politikası belirlenecek.]'],
-      ['degisiklik', 'Değişiklikler', 'Bu politikayı güncellediğimizde tarihini değiştirir, önemli değişiklikleri uygulama içinde bildiririz.']
+      ['kim', 'Biz kimiz', 'Lotus, Türkiye’de bireysel bir geliştirici tarafından geliştirilen bir regl takibi ve öz-bakım uygulamasıdır. Bu politika Lotus uygulaması ve bu web sitesi için geçerlidir ve kişisel verilerinin nasıl işlendiğini anlatır. Bize her konuda lotuusapp.tr@gmail.com adresinden ulaşabilirsin.'],
+      ['veriler', 'Sunucumuza gelmeyen veriler', 'Regl günlerin, semptomların, ruh hâlin ve notların gibi döngü kayıtların yalnızca telefonunda, şifreli olarak tutulur. Bu kayıtlar sunucumuza gönderilmez; biz onları göremeyiz. İsteğe bağlı şifreli yedeği açmadığın sürece bu durum değişmez.'],
+      ['toplanan', 'Hangi verileri işliyoruz', 'Uygulama kimliğin; hesap açarsan e-posta adresin ya da Apple / Google giriş kimliğin; Lotus bakiyen ve hareketlerin; serin; Lotus ile açtığın içerikler; kart çekimlerin; gardırobun; uygulama ayarların; abonelik durumun; isteğe bağlı şifreli yedeğin. Ayrıca hizmetin güvenliği için sunucu kayıtlarında IP adresi ve istek zamanı gibi teknik bilgiler kısa süreli tutulabilir.'],
+      ['amac', 'Hangi amaçla', 'Uygulamayı çalıştırmak; Lotus bakiyeni, satın aldıklarını ve aboneliğini cihazlar arasında korumak; aboneliğini doğrulamak; istersen yedeğini saklamak; kötüye kullanımı önlemek ve hizmetin güvenliğini sağlamak; destek taleplerine yanıt vermek. Verilerini satmayız, reklam için kullanmayız ve profil çıkarmayız.'],
+      ['hukuki', 'Hukuki sebep', 'Verilerini KVKK m.5/2 kapsamında, seninle kurduğumuz kullanım ilişkisinin kurulması ve ifası (c), hukuki yükümlülüklerimiz (ç) ve hizmetin güvenliği gibi meşru menfaatlerimiz (f) sebebiyle işleriz. Sağlık verisi niteliği taşıyabilecek şifreli yedeği yalnızca açık rızanla saklarız; rızanı yedeği kapatarak ya da bize yazarak istediğin zaman geri alabilirsin.'],
+      ['hizmet', 'Hizmet sağlayıcılar ve yurt dışına aktarım', 'Lotus’u çalıştırmak için şu hizmetlerden yararlanırız: veritabanı, giriş ve sunucu fonksiyonları için Supabase; abonelik doğrulaması için RevenueCat; web sitesi ve uygulama içi medya dosyaları için Cloudflare; ödeme ve isteğe bağlı giriş için Apple ve Google. Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Aktarım yalnızca hizmeti yürütmek için gereken ölçüde ve KVKK m.9’daki güvencelerle yapılır. Bunların dışında kimseyle paylaşmayız; yalnızca yasal bir zorunluluk olursa yetkili makamlara bilgi verebiliriz.'],
+      ['saklama', 'Ne kadar saklıyoruz', 'Verilerini hesabın ya da uygulama kimliğin kullanımda olduğu sürece saklarız. Silinmesini istediğinde sunucudaki verilerin en geç 30 gün içinde silinir; yasal olarak saklamamız gereken kayıtlar ancak bu yükümlülük süresince tutulur. Telefonundaki kayıtlar uygulamayı sildiğinde silinir. Teknik sunucu kayıtları kısa süre sonra kendiliğinden silinir.'],
+      ['güvenlik', 'Güvenlik', 'Döngü kayıtların telefonunda şifreli tutulur. Sunucuyla iletişim şifreli bağlantı (HTTPS) üzerinden yapılır. Sunucudaki her kullanıcı yalnızca kendi verisine erişebilir; abonelik bilgisi yalnızca sunucu tarafından yazılabilir.'],
+      ['haklar', 'Hakların', 'KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işlenme amacını öğrenme, aktarıldığı kişileri bilme, düzeltilmesini, silinmesini ya da yok edilmesini isteme, itiraz etme ve zararının giderilmesini talep etme hakların vardır. Başvurunu lotuusapp.tr@gmail.com adresine gönderebilirsin; en geç 30 gün içinde yanıtlarız. Hesabını ve sunucudaki verilerini silmek için de bu adrese yazabilirsin.'],
+      ['site', 'Web sitesi ', 'Bu web sitesi yalnızca uygulamayı tanıtır. Analiz ya da reklam çerezi kullanmaz, form ile veri toplamaz. Sitenin barındırma sağlayıcısı Cloudflare, güvenlik amacıyla teknik bağlantı kayıtları tutabilir.'],
+      ['cocuk', 'Yaş sınırı', 'Lotus 13 yaş ve üzeri içindir. 18 yaşından küçüksen Lotus’u ebeveyninin ya da vasinin bilgisiyle kullan.'],
+      ['degisiklik', 'Değişiklikler', 'Bu politikayı güncellediğimizde üstteki tarihi değiştiririz; önemli değişiklikleri uygulama içinde de bildiririz.']
     ];
     return { c, charId: id, data, sections: S.map(([sid, t, d], i) => ({ id: sid, t, d, n: i + 1 })) };
   }

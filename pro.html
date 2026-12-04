@@ -50,13 +50,13 @@ button{font-family:inherit;cursor:pointer}
     <article style="position: relative; border-radius: 32px; background: {{c.tint}}; border: 2px solid {{c.primary}}; padding: 30px; display: flex; flex-direction: column; gap: 14px">
       <span style="position: absolute; right: 22px; top: 22px; height: 28px; padding: 0 12px; border-radius: 999px; background: {{c.primary}}; color: #FFFFFF; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center">En avantajlı</span>
       <h2 style="margin: 0; font-size: 22px; font-weight: 900; color: {{c.onTint}}">Pro · Yıllık</h2>
-      <b style="font-size: 40px; line-height: 1; font-weight: 900">[YILLIK FİYAT]</b>
-      <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 700; color: #4A4250">Ayda yaklaşık [AYLIK KARŞILIĞI]. Tüm içerik açık, gardıropta %30 indirim.</p>
+      <b style="font-size: 40px; line-height: 1; font-weight: 900">1.199,99₺</b>
+      <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 700; color: #4A4250">Ayda yaklaşık 100₺. Tüm içerik açık, gardıropta %30 indirim.</p>
       <a href="index.html#indir" class="press" style="margin-top: auto; min-height: 52px; border-radius: 999px; background: #2B2430; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.4)">Uygulamada Pro'ya geç</a>
     </article>
     <article style="border-radius: 32px; background: #FFFFFF; border: 1px solid #ECE6E9; padding: 30px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="margin: 0; font-size: 22px; font-weight: 900">Pro · Aylık</h2>
-      <b style="font-size: 40px; line-height: 1; font-weight: 900">[AYLIK FİYAT]</b>
+      <b style="font-size: 40px; line-height: 1; font-weight: 900">189,99₺</b>
       <p style="margin: 0; font-size: 15px; line-height: 23px; font-weight: 600; color: #4A4250">Yıllık planla aynı her şey, istediğin zaman iptal.</p>
       <a href="index.html#indir" class="press" style="margin-top: auto; min-height: 52px; border-radius: 999px; border: 2px solid #2B2430; color: #2B2430; text-decoration: none; font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center">Uygulamada Pro'ya geç</a>
     </article>
@@ -94,7 +94,7 @@ button{font-family:inherit;cursor:pointer}
       <div style="border-radius: 28px; background: #FFFFFF; border: 1px solid #ECE6E9; padding: 26px; display: flex; flex-direction: column; gap: 12px">
         <h3 style="margin: 0; font-size: 20px; font-weight: 900">Kazan</h3>
         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 700">
-          <li style="display: flex; justify-content: space-between; gap: 12px"><span>Günlük kayıt</span><b style="color: {{c.primary}}">+10</b></li>
+          <li style="display: flex; justify-content: space-between; gap: 12px"><span>Günlük kayıt</span><b style="color: {{c.primary}}">+10 ile başlar seri boyu artar</b></li>
           <li style="display: flex; justify-content: space-between; gap: 12px"><span>Lotus nefesini tamamla</span><b style="color: {{c.primary}}">+5</b></li>
           <li style="display: flex; justify-content: space-between; gap: 12px"><span>7 günlük seri</span><b style="color: {{c.primary}}">Sürpriz kutusu</b></li>
         </ul>
@@ -220,16 +220,13 @@ class Component extends DCLogic {
     const c = TH[id] || TH.nova;
     const R = [
       ['Takvim, tahmin ve kayıtlar', 'Açık', 'Açık'],
-      ['Lotus nefesi', 'Açık', 'Açık'],
-      ['Mini okumalar', 'Açık', 'Açık'],
       ['Mevsim yogası', 'İlk 4 seansta ilk poz', 'Tüm seanslar, baştan sona'],
-      ['Yaşam Enerjisi nefes teknikleri', '—', 'Açık'],
-      ['Lotus Pod', 'Her sezonun 1. bölümü · diğerleri 30 Lotus', 'Tüm bölümler'],
-      ['Sesli meditasyon', 'Haftada 1, 40 Lotus ile 24 saat', 'Tümü, sınırsız'],
+      ['Yaşam Enerjisi nefes teknikleri', 'Sadece yazılı anlatım', 'Sesli rehber eşliğinde'],
+      ['Lotus Pod', 'Her sezonun 1. bölümü · diğerleri belirli miktar Lotus karşılığında', 'Tüm bölümler açık'],
+      ['Sesli meditasyon', 'Haftada 1, 40 Lotus ile 24 saat açık', 'Tümü, sınırsız'],
       ['Gardırop', 'Liste fiyatı', '%30 indirimli'],
-      ['Seri dondurma', '15 Lotus', 'Ayda 2 otomatik'],
-      ['Rehberini değiştirme', '—', 'Açık'],
-      ['Uyku hikâyeleri', 'Yakında', 'Yakında']
+      ['Seri dondurma', '30 Lotus', 'Ayda 2 hak otomatik verilir'],
+      ['Rehberini değiştirme', 'Başta seçtiğin rehber', 'İstediğin zaman değiştir'],
     ];
     return {
       c, charId: id,
