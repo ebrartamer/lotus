@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotus · Döngünü anla, kendine nazik ol</title>
+<meta name="description" content="Lotus regl takibini, mevsim yogasını, nefes egzersizlerini ve sana eşlik eden sevimli bir rehberi tek yerde toplar. Kayıtların telefonunda, şifreli kalır.">
+<meta property="og:title" content="Lotus · Döngünü anla, kendine nazik ol">
+<meta property="og:description" content="Lotus regl takibini, mevsim yogasını, nefes egzersizlerini ve sana eşlik eden sevimli bir rehberi tek yerde toplar. Kayıtların telefonunda, şifreli kalır.">
+<meta property="og:image" content="assets/dc/icon.png">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" type="image/png" href="assets/dc/icon.png">
+<link rel="apple-touch-icon" href="assets/dc/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>@layer{:root{--bg:#faf7f5;--surface:#ffffff;--surface-muted:#f1ecef;--border:#ece6e9;--border-strong:#e2dadf;--text:#2b2430;--text-muted:#6e6573;--inverse:#2b2430;--on-inverse:#ffffff;--overlay:#2b24308c;--period:#c2405a;--on-period:#ffffff;--period-text:#a8344c;--fertile-bg:#dceff7;--fertile-text:#1d5d7a;--ovulation:#2a6f97;--on-ovulation:#ffffff;--lotus-bg:#fce4ee;--lotus-fill:#f6c9db;--lotus-stroke:#9c2f63;--lotus-text:#8a2757;--lotus-strong:#9c2f63;--lotus-on-strong:#ffffff;--danger:#a8344c;--success:#2e7d4f;--pixi-primary:#b4532a;--pixi-primary-pressed:#97441f;--pixi-on-primary:#ffffff;--pixi-tint:#fde7dd;--pixi-on-tint:#8a3a17;--pixi-secondary:#c2407a;--pixi-secondary-tint:#fce3ec;--mia-primary:#8a4b32;--mia-primary-pressed:#723d28;--mia-on-primary:#ffffff;--mia-tint:#f3e3da;--mia-on-tint:#6b3823;--mia-secondary:#7b5aa6;--mia-secondary-tint:#ece4f5;--nova-primary:#1f6e78;--nova-primary-pressed:#185a62;--nova-on-primary:#ffffff;--nova-tint:#ddf0f0;--nova-on-tint:#15535b;--nova-secondary:#4a5f9e;--nova-secondary-tint:#e3e8f5;--flora-primary:#5e4a8c;--flora-primary-pressed:#4c3b74;--flora-on-primary:#ffffff;--flora-tint:#e8e3f3;--flora-on-tint:#45356a;--flora-secondary:#3f7a55;--flora-secondary-tint:#e3f0e6;--space-xxs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:20px;--space-xl:24px;--space-xxl:32px;--space-xxxl:48px;--radius-sm:12px;--radius-md:16px;--radius-lg:20px;--radius-xl:24px;--radius-sheet:32px;--radius-pill:999px;--size-touch:44px;--size-button:56px;--size-chip:40px;--size-tab-bar:84px;--size-avatar-sm:36px;--size-avatar-md:44px;--size-cycle-ring:196px;--size-cycle-ring-stroke:14px;--font-sans:"Nunito", system-ui, sans-serif;--text-display:800 34px/40px var(--font-sans);--text-h1:800 28px/34px var(--font-sans);--text-h2:800 24px/30px var(--font-sans);--text-title:800 17px/22px var(--font-sans);--text-number:800 46px/48px var(--font-sans);--text-body-large:400 17px/25px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:700 15px/22px var(--font-sans);--text-caption:600 13px/18px var(--font-sans);--text-micro:700 12px/16px var(--font-sans);}}</style>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F6E78}a:hover{color:#15535B}
+button{font-family:inherit;cursor:pointer}
+.press{transition:transform .12s ease,filter .12s ease}
+.press:hover{filter:brightness(1.05)}
+.press:active{transform:translateY(2px) scale(.98)}
+.press:focus-visible,summary:focus-visible{outline:3px solid #4A5F9E;outline-offset:3px}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="font-family:Nunito,sans-serif;padding:24px">Bu sayfayı görmek için JavaScript'i aç.</p></noscript>
+
+<template data-dc="Page">
+<div style="width: 100%; background: #FAF9F6; font-family: Nunito, system-ui, sans-serif; color: #2B2430">
+  <dc-import name="SiteNav" character="{{charId}}" active="home" hint-size="100%,75px"></dc-import>
+
+  <!-- AÇILIŞ -->
+  <section id="indir" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <span style="align-self: flex-start; height: 34px; padding: 0 14px; border-radius: 999px; background: {{c.tint}}; color: {{c.onTint}}; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: {{c.primary}}"></span>Çok yakında App Store ve Google Play'de</span>
+      <h1 style="margin: 0; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.06; font-weight: 900; letter-spacing: -1px">Döngünü anla,<br>kendine <span style="color: {{c.primary}}">nazik ol.</span></h1>
+      <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 29px; font-weight: 600; color: #4A4250">Lotus regl takibini, mevsim yogasını, nefes egzersizlerini ve sana eşlik eden sevimli bir rehberi tek yerde toplar. Kayıtların telefonunda, şifreli kalır.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="#indir" class="press" style="min-height: 60px; padding: 0 22px 0 18px; border-radius: 18px; background: #2B2430; color: #FFFFFF; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.4)">
+          <svg sc-camel-view-box="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M10.5 18.5h3"></path></svg>
+          <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 12px; font-weight: 700; opacity: .8">İndir</span><b style="font-size: 19px; font-weight: 900">App Store</b></span>
+        </a>
+        <a href="#indir" class="press" style="min-height: 60px; padding: 0 22px 0 18px; border-radius: 18px; background: #2B2430; color: #FFFFFF; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.4)">
+          <svg sc-camel-view-box="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 1.8; stroke-linejoin: round"><path d="M5 3.5l13 8.5-13 8.5z"></path><path d="M5 3.5l9 11M5 20.5l9-11"></path></svg>
+          <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 12px; font-weight: 700; opacity: .8">Edinin</span><b style="font-size: 19px; font-weight: 900">Google Play</b></span>
+        </a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+        <span style="font-size: 14px; font-weight: 900; color: #6E6573">Rehberini seç, site onun rengine bürünsün:</span>
+        <div role="radiogroup" aria-label="Rehber" style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{chars}}" as="k" hint-placeholder-count="4">
+            <button class="press" role="radio" aria-checked="{{k.on}}" sc-camel-on-click="{{k.pick}}" style="min-height: 52px; padding: 4px 16px 4px 4px; border-radius: 999px; border: 2px solid {{k.bd}}; background: {{k.bg}}; color: #2B2430; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900">
+              <span style="width: 42px; height: 42px; border-radius: 999px; overflow: hidden; background: {{k.tint}}"><img src="{{k.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.6); transform-origin: 50% 20%"></span>
+              {{k.name}}
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 1 1 400px; min-width: 0; position: relative; display: flex; justify-content: center">
+      <div data-anim="float" style="position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1.05; border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%; background: {{c.tint}}; overflow: hidden; transition: background .4s">
+        <img src="{{c.img}}" alt="{{c.alt}}" style="position: absolute; inset: 6% 6% 0; width: 88%; height: 94%; object-fit: contain; object-position: 50% 100%">
+      </div>
+      <div style="position: absolute; left: 0; top: 8%; max-width: 250px; padding: 14px 16px; border-radius: 22px 22px 22px 6px; background: #FFFFFF; border: 1px solid #ECE6E9; box-shadow: 0 18px 30px -22px rgba(43,36,48,.6)">
+        <b style="display: block; font-size: 13px; font-weight: 900; color: {{c.primary}}">{{c.name}}</b>
+        <span style="font-size: 15px; line-height: 21px; font-weight: 700">{{c.line}}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÖRT MEVSİM -->
+  <section aria-labelledby="mevsim-h" style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px">
+    <div style="border-radius: 32px; background: #FFFFFF; border: 1px solid #ECE6E9; padding: 36px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px">
+        <h2 id="mevsim-h" style="margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; font-weight: 900; max-width: 560px">Döngün dört mevsim. Lotus her birinde ne hissedebileceğini anlatır.</h2>
+        <p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 24px; font-weight: 600; color: #4A4250">Teknik terimler yok. Bugün hangi mevsimdeysen, ona uygun yoga, nefes ve küçük öneriler gelir.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+        <div style="border-radius: 24px; padding: 20px; background: #FCE4EA; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 20px; font-weight: 900; color: #8E2C42">Kış</b><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #5A1E2C">Regl günleri. Dinlen, ısın, yavaşla.</span></div>
+        <div style="border-radius: 24px; padding: 20px; background: #E3F0E6; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 20px; font-weight: 900; color: #24683F">İlkbahar</b><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #1C4A2E">Enerji yükselir. Yeni şeylere başlamak kolaylaşır.</span></div>
+        <div style="border-radius: 24px; padding: 20px; background: #FDE7DD; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 20px; font-weight: 900; color: #8A3A17">Yaz</b><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #5E2710">Ovulasyon dönemi. Sosyal ve güçlü hissedebilirsin.</span></div>
+        <div style="border-radius: 24px; padding: 20px; background: #F3E3DA; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 20px; font-weight: 900; color: #6B3823">Sonbahar</b><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #4A2618">Regl öncesi. Şişkinlik ve gerginliğe şefkatle yaklaş.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER -->
+  <section id="ozellikler" aria-labelledby="ozel-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+      <span style="font-size: 14px; font-weight: 900; letter-spacing: .8px; color: {{c.onTint}}">ÖZELLİKLER</span>
+      <h2 id="ozel-h" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900">Takipten fazlası: her gün kendine küçük bir iyilik.</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+        <article style="border-radius: 28px; padding: 26px; background: #FFFFFF; border: 1px solid #ECE6E9; display: flex; flex-direction: column; gap: 12px">
+          <span style="width: 52px; height: 52px; border-radius: 18px; background: {{c.tint}}; color: {{c.primary}}; display: flex; align-items: center; justify-content: center">
+            <svg sc-camel-view-box="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{f.icon}}"></path></svg>
+          </span>
+          <h3 style="margin: 0; font-size: 21px; line-height: 27px; font-weight: 900">{{f.t}}</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #4A4250">{{f.d}}</p>
+          <span style="margin-top: auto; align-self: flex-start; height: 28px; padding: 0 11px; border-radius: 999px; background: {{f.tagBg}}; color: {{f.tagFg}}; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center">{{f.tag}}</span>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- YOGA: REHBERLERİN HÂLLERİ -->
+  <section aria-labelledby="yoga-h" style="background: #F6EFE7; padding: 72px 0">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px">
+        <div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">
+          <span style="font-size: 14px; font-weight: 900; letter-spacing: .8px; color: #7A4A3A">MEVSİM YOGASI</span>
+          <h2 id="yoga-h" style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; font-weight: 900; letter-spacing: -1px; color: #4A2A22">Bazen akış,<br>bazen sadece savasana.</h2>
+        </div>
+        <p style="margin: 0; max-width: 400px; font-size: 17px; line-height: 26px; font-weight: 700; color: #5E4A42">Her mevsim birkaç dakikalık kısa seanslar. Pozlar kendiliğinden geçer, sen sadece nefes alırsın. Gerisini rehberlerin hallediyor.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <figure style="flex: 2 1 560px; margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 9; background: #FFFFFF; border: 1px solid #EFE6DE; box-shadow: 0 22px 36px -28px rgba(74,42,34,.55)"><img src="assets/dc/yoga-savasana.webp" alt="Uzanmış peri karakter: Sadece savasana yapıyorum" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between">
+          <figure style="margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 9; background: #FFFFFF; border: 1px solid #EFE6DE; box-shadow: 0 22px 36px -28px rgba(74,42,34,.55)"><img src="assets/dc/yoga-once-sonra.webp" alt="Yogadan önce yorgun, yogadan sonra neşeli peri karakter" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+          <figure style="margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 9; background: #FFFFFF; border: 1px solid #EFE6DE; box-shadow: 0 22px 36px -28px rgba(74,42,34,.55)"><img src="assets/dc/yoga-dusunce-yok.webp" alt="Havada meditasyon yapan peri: daha fazla düşünce yok" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: -16px">
+        <figure style="flex: 1 1 300px; margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 9; background: #FFFFFF; border: 1px solid #EFE6DE; box-shadow: 0 22px 36px -28px rgba(74,42,34,.55)"><img src="assets/dc/yoga-zen-deluzyon.webp" alt="Simli kıyafetli peri meditasyonda: Eğer bana ihtiyacın olursa, zen ile delüzyon arasında bir yerlerde olacağım" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+        <figure style="flex: 1 1 300px; margin: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 9; background: #FFFFFF; border: 1px solid #EFE6DE; box-shadow: 0 22px 36px -28px rgba(74,42,34,.55)"><img src="assets/dc/yoga-cay.webp" alt="Pelerinli peri çay içiyor: Her iyileştiğimde daha da tuhaf bir hâlde geri dönüyorum" style="display: block; width: 100%; height: 100%; object-fit: cover"></figure>
+        <a href="#indir" class="press" style="flex: 1 1 300px; aspect-ratio: 16 / 9; border-radius: 26px; background: #4A2A22; color: #FFFFFF; text-decoration: none; padding: 26px; display: flex; flex-direction: column; justify-content: space-between">
+          <span style="display: flex; flex-direction: column; gap: 6px">
+            <b style="font-size: 24px; line-height: 28px; font-weight: 900">Her mevsim yeni seanslar</b>
+            <span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #EADBD2">Kramp, şişkinlik, gerginlik, uyku… İhtiyacına göre seç.</span>
+          </span>
+          <span style="align-self: flex-start; min-height: 46px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #4A2A22; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px">Uygulamayı indir<svg sc-camel-view-box="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REHBERLER -->
+  <section id="rehberler" aria-labelledby="reh-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+      <span style="font-size: 14px; font-weight: 900; letter-spacing: .8px; color: {{c.onTint}}">REHBERLER</span>
+      <h2 id="reh-h" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900">Dört rehber, dört ayrı ses. Hangisi sana benziyor?</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <sc-for list="{{chars}}" as="k" hint-placeholder-count="4">
+        <article style="border-radius: 28px; overflow: hidden; background: #FFFFFF; border: 2px solid {{k.bd}}; display: flex; flex-direction: column">
+          <div style="height: 260px; background: {{k.tint}}; display: flex; align-items: flex-end; justify-content: center"><img src="{{k.img}}" alt="{{k.name}}, Lotus rehberi" style="width: 90%; height: 94%; object-fit: contain; object-position: 50% 100%"></div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 900; color: {{k.primary}}">{{k.name}}</h3><span style="font-size: 13px; font-weight: 800; color: #6E6573">{{k.trait}}</span></div>
+            <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; color: #4A4250">“{{k.line}}”</p>
+            <button class="press" sc-camel-on-click="{{k.pick}}" style="margin-top: auto; min-height: 44px; border-radius: 999px; border: 2px solid {{k.primary}}; background: {{k.btnBg}}; color: {{k.btnFg}}; font-size: 14px; font-weight: 900">{{k.btn}}</button>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- GİZLİLİK -->
+  <section aria-labelledby="giz-h" style="padding: 0 24px 72px">
+    <div style="max-width: 1200px; margin: 0 auto; border-radius: 36px; background: #2B2430; color: #FFFFFF; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
+        <span style="width: 56px; height: 56px; border-radius: 18px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center"><svg sc-camel-view-box="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg></span>
+        <h2 id="giz-h" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900">Döngün sana ait.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 600; color: #D9D0D6">Regl kayıtları en özel verilerin arasında. Bu yüzden Lotus onları sunucuya değil, telefonuna yazar.</p>
+        <a href="gizlilik.html" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 900; color: #FFFFFF">Verinin nerede durduğunu oku ›</a>
+      </div>
+      <ul style="flex: 1 1 420px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+        <li style="border-radius: 22px; background: rgba(255,255,255,.07); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; font-weight: 900">Telefonunda, şifreli</b><span style="font-size: 15px; line-height: 22px; color: #D9D0D6">Regl, semptom ve ruh hâli kayıtları cihazında şifreli tutulur.</span></li>
+        <li style="border-radius: 22px; background: rgba(255,255,255,.07); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; font-weight: 900">Hesap şart değil</b><span style="font-size: 15px; line-height: 22px; color: #D9D0D6">Hesapsız kullanabilirsin. Hesap yalnızca Lotus bakiyesi, abonelik ve isteğe bağlı şifreli yedek için.</span></li>
+        <li style="border-radius: 22px; background: rgba(255,255,255,.07); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; font-weight: 900">Bildirimler gizli</b><span style="font-size: 15px; line-height: 22px; color: #D9D0D6">Kilit ekranında yalnızca “Lotus'tan bir hatırlatma var.” yazar.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LOTUS VE GARDIROP -->
+  <section aria-labelledby="lot-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px">
+    <div style="flex: 1 1 360px; display: flex; justify-content: center">
+      <div style="position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; border-radius: 40px; background: {{c.tint}}; overflow: hidden">
+        <img src="{{c.img}}" alt="" style="position: absolute; inset: 8% 8% 0; width: 84%; height: 92%; object-fit: contain; object-position: 50% 100%">
+        <span style="position: absolute; left: 18px; top: 18px; height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; color: #2B2430">Bere · 300 Lotus</span>
+        <span style="position: absolute; right: 18px; top: 64px; height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; color: #2B2430">Atkı · 200 Lotus</span>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 14px; font-weight: 900; letter-spacing: .8px; color: {{c.onTint}}">LOTUS</span>
+      <h2 id="lot-h" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900">Kendine iyi bak, Lotus biriktir, rehberini giydir.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 600; color: #4A4250">Lotus, uygulamanın içindeki küçük ödül. Her gün kendine ayırdığın birkaç dakika birikir; gardıroptan rehberine bere, atkı ya da terlik alırsın. Aldığın parça rehberinin üstünde her ekranda görünür.</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+        <li style="height: 38px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #ECE6E9; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center">Günlük kayıt +10</li>
+        <li style="height: 38px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #ECE6E9; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center">Lotus nefesi +5</li>
+        <li style="height: 38px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #ECE6E9; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center">7 günlük seride sürpriz kutusu</li>
+        <li style="height: 38px; padding: 0 14px; border-radius: 999px; background: {{c.tint}}; color: {{c.onTint}}; font-size: 14px; font-weight: 900; display: inline-flex; align-items: center">Pro'da gardırop %30 indirimli</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRO -->
+  <section aria-labelledby="pro-h" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 72px">
+    <div style="border-radius: 36px; background: {{c.tint}}; padding: clamp(28px, 5vw, 52px); display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center">
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px">
+        <h2 id="pro-h" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 900; color: {{c.onTint}}">Ücretsiz başla. Hazır olunca Pro.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 26px; font-weight: 700; color: #4A4250">Takvim, tahmin, kayıtlar ve Lotus nefesi her zaman ücretsiz. Pro'da tüm yoga seansları, podcast bölümleri ve sesli meditasyonlar açılır; gardıropta her şey %30 indirimli.</p>
+      </div>
+      <a href="pro.html" class="press" style="flex: none; min-height: 56px; padding: 0 26px; border-radius: 999px; background: #2B2430; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.4)">Ücretsiz ve Pro'yu karşılaştır ›</a>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section aria-labelledby="sss-h" style="max-width: 860px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 20px">
+    <h2 id="sss-h" style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; font-weight: 900; text-align: center">Sık sorulanlar</h2>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+        <details style="border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6E9; padding: 0 22px">
+          <summary style="min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 900">{{q.q}}<svg sc-camel-view-box="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="{{c.primary}}" style="flex: none; stroke-width: 2.6; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg></summary>
+          <p style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 25px; font-weight: 600; color: #4A4250">{{q.a}}</p>
+        </details>
+      </sc-for>
+    </div>
+    <a href="destek.html" style="align-self: center; min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 900">Tüm sorular ve destek ›</a>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,360px"></dc-import>
+</div>
+</template>
+<template data-dc="SiteNav">
+<header style="font-family: Nunito, system-ui, sans-serif; color: #2B2430; background: rgba(250,249,246,.92); border-bottom: 1px solid #ECE6E9">
+  <nav aria-label="Ana menü" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+    <a href="index.html" aria-label="Lotus ana sayfa" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px">
+      <!-- Uygulama ikonu (icon.png): rehber temasından bağımsız, her zaman aynı -->
+      <img src="assets/dc/icon.png" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 11px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(156,47,99,.12)">
+      <span style="font-size: 24px; font-weight: 900; letter-spacing: -.3px">Lotus</span>
+    </a>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+      <sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+        <a href="{{l.href}}" aria-current="{{l.cur}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; font-weight: 800; color: {{l.fg}}; background: {{l.bg}}">{{l.t}}</a>
+      </sc-for>
+    </div>
+    <a href="index.html#indir" style="min-height: 46px; padding: 0 20px; border-radius: 999px; background: #2B2430; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35)">
+      <svg sc-camel-view-box="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+      Uygulamayı indir
+    </a>
+  </nav>
+</header>
+</template>
+<script type="text/plain" data-dc-css="SiteNav">body{margin:0}
+a{color:inherit}</script>
+<template data-dc="SiteFooter">
+<footer style="font-family: Nunito, system-ui, sans-serif; background: #2B2430; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+      <div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 12px">
+        <span style="display: inline-flex; align-items: center; gap: 10px">
+          <svg sc-camel-view-box="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="#FFFFFF" style="stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4c2.2 2.4 2.8 6.4 0 10-2.8-3.6-2.2-7.6 0-10z"></path><path d="M12 14c-1.6-3.4-4.6-5.4-8-5.6.2 3.8 3.4 6.2 8 5.6z"></path><path d="M12 14c1.6-3.4 4.6-5.4 8-5.6-.2 3.8-3.4 6.2-8 5.6z"></path><path d="M5 18h14"></path></svg>
+          <b style="font-size: 24px; font-weight: 900">Lotus</b>
+        </span>
+        <p style="margin: 0; font-size: 15px; line-height: 23px; color: #D9D0D6">Döngünü dört mevsim gibi anlatan, kayıtlarını telefonunda tutan regl ve öz-bakım uygulaması.</p>
+      </div>
+      <nav aria-label="Alt menü" style="flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <b style="font-size: 13px; letter-spacing: .6px; color: #B5ABB8; padding-bottom: 6px">UYGULAMA</b>
+          <a class="fl" href="index.html#ozellikler">Özellikler</a>
+          <a class="fl" href="index.html#rehberler">Rehberler</a>
+          <a class="fl" href="pro.html">Lotus Pro</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <b style="font-size: 13px; letter-spacing: .6px; color: #B5ABB8; padding-bottom: 6px">YARDIM</b>
+          <a class="fl" href="destek.html">SSS</a>
+          <a class="fl" href="destek.html#iletisim">İletişim</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <b style="font-size: 13px; letter-spacing: .6px; color: #B5ABB8; padding-bottom: 6px">YASAL</b>
+          <a class="fl" href="gizlilik.html">Gizlilik politikası</a>
+          <a class="fl" href="yasal.html">KVKK aydınlatma metni</a>
+          <a class="fl" href="yasal.html#kosullar">Kullanım koşulları</a>
+        </div>
+      </nav>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; line-height: 19px; color: #B5ABB8">
+      <span>© 2026 Lotus. Tüm hakları saklıdır.</span>
+      <span>Lotus bir sağlık hizmeti değildir. Tahminler doğum kontrolü yerine geçmez.</span>
+    </div>
+  </div>
+</footer>
+</template>
+<script type="text/plain" data-dc-css="SiteFooter">body{margin:0}
+.fl{color:#D9D0D6;text-decoration:none;font-size:15px;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.fl:hover{color:#FFFFFF}</script>
+
+<script src="assets/lotus-dc.js"></script>
+<script>
+LotusDC.define('SiteNav', (function(){
+class Component extends DCLogic {
+  renderVals() {
+    const TH = {
+      pixi: { primary: '#B4532A', tint: '#FDE7DD', onTint: '#8A3A17' },
+      mia: { primary: '#8A4B32', tint: '#F3E3DA', onTint: '#6B3823' },
+      nova: { primary: '#1F6E78', tint: '#DDF0F0', onTint: '#15535B' },
+      flora: { primary: '#5E4A8C', tint: '#E8E3F3', onTint: '#45356A' }
+    };
+    const c = TH[this.props.character ?? 'nova'] || TH.nova;
+    const act = this.props.active ?? 'home';
+    const L = [['home', 'Özellikler', 'index.html#ozellikler'], ['guides', 'Rehberler', 'index.html#rehberler'], ['pro', 'Pro', 'pro.html'], ['privacy', 'Gizlilik', 'gizlilik.html'], ['support', 'SSS ve destek', 'destek.html']];
+    return {
+      c,
+      links: L.map(([id, t, href]) => ({ t, href, cur: id === act ? 'page' : 'false', bg: id === act ? c.tint : 'transparent', fg: id === act ? c.onTint : '#4A4250' }))
+    };
+  }
+}
+return Component;
+})());
+LotusDC.define('SiteFooter', (function(){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+return Component;
+})());
+LotusDC.define('Page', (function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ch: null, auto: null };
+  }
+  componentDidMount(root) {
+    // Rehberler sırayla geçer; ziyaretçi bir rehber seçince, sayfa arka plandayken ya da açılış alanı görünmüyorken durur.
+    if (DCLogic.reducedMotion) return;
+    const order = ['pixi', 'mia', 'nova', 'flora'];
+    const hero = root.querySelector('section');
+    let visible = true;
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(hero);
+    }
+    setInterval(() => {
+      if (this.state.ch || document.hidden || !visible) return;
+      const cur = this.state.auto || this.props.character || 'nova';
+      this.setState({ auto: order[(order.indexOf(cur) + 1) % order.length] });
+    }, 4500);
+  }
+  renderVals() {
+    const CH = {
+      pixi: { name: 'Pixi', trait: 'Enerjik ve neşeli', primary: '#B4532A', tint: '#FDE7DD', onTint: '#8A3A17', img: 'assets/img/pixi.webp', line: 'Sonbahar modundayız! Kısa bir yürüyüş bile harika gelir.' },
+      mia: { name: 'Mia', trait: 'Sıcak ve dost canlısı', primary: '#8A4B32', tint: '#F3E3DA', onTint: '#6B3823', img: 'assets/img/mia.webp', line: 'Önümüzdeki günlerde kendine biraz daha nazik ol.' },
+      nova: { name: 'Nova', trait: 'Veri ve strateji', primary: '#1F6E78', tint: '#DDF0F0', onTint: '#15535B', img: 'assets/img/nova.webp', line: 'Bu hafta suyu artırmak şişkinliğe iyi gelir.' },
+      flora: { name: 'Flora', trait: 'Zen ve dengeli', primary: '#5E4A8C', tint: '#E8E3F3', onTint: '#45356A', img: 'assets/img/flora.webp', line: 'Bedenin yavaşlamak istiyor. Kendine 5 dakika ver.' }
+    };
+    const id = this.state.ch || this.state.auto || this.props.character || 'nova';
+    const c = Object.assign({ alt: CH[id].name + ', Lotus rehberi' }, CH[id]);
+    const chars = Object.keys(CH).map((k) => {
+      const x = CH[k];
+      const on = k === id;
+      return Object.assign({}, x, {
+        on: on ? 'true' : 'false',
+        bd: on ? x.primary : '#ECE6E9',
+        bg: on ? x.tint : '#FFFFFF',
+        btn: on ? 'Seçili rehber' : x.name + ' ile dene',
+        btnBg: on ? x.primary : '#FFFFFF',
+        btnFg: on ? '#FFFFFF' : x.primary,
+        pick: () => this.setState({ ch: k })
+      });
+    });
+    const features = [
+      { t: 'Takvim ve tahmin', d: 'Regl ve döngü tahminleri, sen kayıt girdikçe sana göre öğrenir. Bir sonraki regl, gecikme ve mevsim değişimi tek bakışta.', icon: 'M4 6.5h16v13H4zM4 10.5h16M8.5 3.5v5M15.5 3.5v5', tag: 'Ücretsiz' },
+      { t: 'Semptom ve ruh hâli', d: 'Kramp, şişkinlik, uyku, enerji… Birkaç dokunuşla kaydet; zamanla örüntülerini gör.', icon: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', tag: 'Ücretsiz' },
+      { t: 'Mevsim yogası', d: 'Her mevsim için ihtiyaca göre kısa seanslar. Pozlar kendiliğinden geçer, rehber sesi sana eşlik eder.', icon: 'M12 5.5a1.8 1.8 0 1 0 0-.1M12 8v6M7 11l5-2 5 2M9 20l3-6 3 6', tag: 'Ücretsiz deneme pozu' },
+      { t: 'Lotus nefesi ve meditasyon', d: 'Ruh hâline göre önerilen nefes teknikleri ve sesli meditasyonlar. Birkaç dakikada sakinleşmek için.', icon: 'M4 9c3 0 3-3 6-3s3 3 6 3 3-3 4-3M4 15c3 0 3-3 6-3s3 3 6 3 3-3 4-3', tag: 'Lotus nefesi ücretsiz' },
+      { t: 'Merak kartları', d: 'Bedenin ve döngün hakkında kısa, görselli kartlar. Her ay yeni bir set; açtıkça koleksiyonun büyür.', icon: 'M6 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z', tag: 'Lotus ile açılır' },
+      { t: 'Lotus Pod', d: 'Veri meraklısı Nova ile zen Flora’nın sohbetleri. Sezon sezon, uzman kontrolünde, 8–12 dakikalık bölümler.', icon: 'M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3.5', tag: 'Her sezonun 1. bölümü ücretsiz' }
+    ].map((f) => Object.assign(f, { tagBg: f.tag === 'Ücretsiz' ? '#E3F0E6' : '#F1ECEF', tagFg: f.tag === 'Ücretsiz' ? '#24683F' : '#4A4250' }));
+    const faq = [
+      { q: 'Lotus ücretsiz mi?', a: 'Evet. Takvim, tahminler, semptom ve ruh hâli kayıtları, Lotus nefesi ve mini okumalar ücretsiz; her mevsimin ilk 4 yoga seansını ilk pozuyla deneyebilirsin. Diğer içerikler Pro ile ya da uygulamada kazandığın Lotus ile açılır.' },
+      { q: 'Verilerim nerede saklanıyor?', a: 'Regl, semptom ve ruh hâli kayıtların telefonunda şifreli tutulur. Hesap açarsan yalnızca Lotus bakiyen, aboneliğin ve istersen şifreli yedeğin için kullanılır.' },
+      { q: 'Lotus doğum kontrolü için kullanılabilir mi?', a: 'Hayır. Lotus bir sağlık hizmeti değildir; tahminler doğum kontrolü yerine geçmez. Sağlığınla ilgili kararlar için bir sağlık profesyoneline danış.' },
+      { q: 'Lotus nedir, nasıl kazanılır?', a: 'Lotus uygulamanın içindeki ödül. Günlük kayıt girdiğinde ve Lotus nefesini tamamladığında kazanırsın; 7 günlük seride sürpriz kutusu açılır.' },
+      { q: 'Rehberimi sonradan değiştirebilir miyim?', a: 'İlk seçim ücretsiz. Sonradan başka bir rehbere geçmek Pro ile mümkün; uygulamanın rengi de yeni rehberine göre değişir.' }
+    ];
+    return { c, charId: id, chars, features, faq };
+  }
+}
+return Component;
+})());
+LotusDC.mount(document.getElementById('app'), 'Page');
+</script>
+</body>
+</html>
