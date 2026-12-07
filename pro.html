@@ -116,19 +116,39 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </template>
 <template data-dc="SiteNav">
-<header style="font-family: Nunito, system-ui, sans-serif; color: #2B2430; background: rgba(250,249,246,.92); border-bottom: 1px solid #ECE6E9">
-  <nav aria-label="Ana menü" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<header style="position: relative; z-index: 50; font-family: Nunito, system-ui, sans-serif; color: #2B2430; background: rgba(250,249,246,.97); border-bottom: 1px solid #ECE6E9">
+  <style>
+    .lnav{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+    .lnav-t{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .lnav-b{display:none;width:48px;height:48px;border-radius:14px;border:1px solid #ECE6E9;background:#fff;align-items:center;justify-content:center;cursor:pointer;color:#2B2430}
+    .lnav-t:focus-visible + .lnav-b{outline:3px solid #4A5F9E;outline-offset:2px}
+    .lnav-b .x{display:none}
+    .lnav-t:checked + .lnav-b .x{display:block}
+    .lnav-t:checked + .lnav-b .h{display:none}
+    .lnav-menu{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+    @media (max-width: 860px){
+      .lnav{padding:10px 20px;gap:8px 12px}
+      .lnav-b{display:inline-flex}
+      .lnav-menu,.lnav-cta{display:none !important;flex:1 1 100%;width:100%;max-width:100%;box-sizing:border-box}
+      .lnav-t:checked ~ .lnav-menu{display:flex !important;flex-direction:column;align-items:stretch;gap:2px;padding-top:6px}
+      .lnav-t:checked ~ .lnav-cta{display:inline-flex !important;justify-content:center;margin-bottom:6px}
+      .lnav-menu a{min-height:52px !important;font-size:17px !important;padding:0 18px !important}
+    }
+  </style>
+  <nav class="lnav" aria-label="Ana menü">
     <a href="index.html" aria-label="Lotus ana sayfa" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px">
       <!-- Uygulama ikonu (icon.png): rehber temasından bağımsız, her zaman aynı -->
       <img src="assets/dc/icon.png" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 11px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(156,47,99,.12)">
       <span style="font-size: 24px; font-weight: 900; letter-spacing: -.3px">Lotus</span>
     </a>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+    <input type="checkbox" id="lnav-t" class="lnav-t" aria-label="Menüyü aç veya kapat">
+    <label for="lnav-t" class="lnav-b" aria-label="Menü"><svg class="h" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+    <div class="lnav-menu">
       <sc-for list="{{links}}" as="l" hint-placeholder-count="5">
-        <a href="{{l.href}}" aria-current="{{l.cur}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; font-weight: 800; color: {{l.fg}}; background: {{l.bg}}">{{l.t}}</a>
+        <a onclick="var t=this.closest('nav').querySelector('.lnav-t');if(t)t.checked=false" href="{{l.href}}" aria-current="{{l.cur}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; font-weight: 800; color: {{l.fg}}; background: {{l.bg}}">{{l.t}}</a>
       </sc-for>
     </div>
-    <a href="index.html#indir" style="min-height: 46px; padding: 0 20px; border-radius: 999px; background: #2B2430; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35)">
+    <a class="lnav-cta" onclick="var t=this.closest('nav').querySelector('.lnav-t');if(t)t.checked=false" href="index.html#indir" style="min-height: 46px; padding: 0 20px; border-radius: 999px; background: #2B2430; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.35)">
       <svg sc-camel-view-box="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" style="stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
       Uygulamayı indir
     </a>
